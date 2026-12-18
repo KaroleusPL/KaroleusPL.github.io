@@ -15,7 +15,7 @@ let JavaScript_RespondBase = {
     },
 
     "javascript_desc" : {
-        "key_words" : ["js", "javascript", "java", "script"],
+        "key_words" : ["js", "javascript", "java", "script", "desc", "description"],
         "responds" : [
             `${Quote("Java Script", 
                 `JavaScript (JS) is a programming language and core technology of the Web,

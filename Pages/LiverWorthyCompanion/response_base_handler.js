@@ -12,34 +12,61 @@ function GetCompatibility(words_array, key_words){
 
         for (let j=0; j<key_words.length; j++){
             let key_word = key_words[j]
-
-            // console.log("is ", word, " == ", key_word)
-
-            if (word == key_word) {
-                //console.log("Yes")
-                if (IsLessValueWord(word)){
-                    score += 0.25
-                }
-                else{
-                    score += 1
-                }
+            
+            let points = Get_Compatibility_OfWords(word,key_word)
+            
+            if (IsLessValueWord(word)){
+                points /= 2
             }
-            else{
-                //console.log("No")
-            }
+
+            score += points
         }
 
     }
-
-    // console.log("score:", score, "words:", words_array.length, "keys:", key_words.length)
-    // console.log("input words:", words_array)
-    // console.log("key_words:", key_words)
 
     let score_words = score / words_array.length 
     let score_keys = score / key_words.length  
 
     return ((score_words + score_keys) / 2) * 100
 }
+
+function Get_Compatibility_OfWords(word_1,word_2){
+    var valid = 0
+    var invalid = 0
+
+    var longer_word = ChooseLonger(word_1, word_2)
+
+    // console.log("AAAA: ", longer_word.length)
+    // console.log("AAAA: ", longer_word)
+
+    for (let i=0; i<longer_word.length; i++){
+
+        if (HaveIndex(word_1, i) && HaveIndex(word_2, i)){
+            if (word_1[i] == word_2[i]){
+                valid += 1
+            }
+            else{
+                invalid += 1
+            }
+        }
+        else{
+            invalid += 1
+        }
+    }
+
+    // console.log("VALID: ", valid)
+    // console.log("INVALID: ", invalid)
+
+    if (invalid == 0){
+        return 2
+    }
+    else{
+        return RoundTo_2(valid / (valid + invalid))
+    }
+
+}
+
+Get_Compatibility_OfWords("Sex", "sex")
 
 function GetResponse(entered_sentence){
     let words = entered_sentence.toLowerCase().replace(/[^a-ząćęłńóśźżA-ZĄĆĘŁŃÓŚŹŻ0-9\s-]/g, "").split(/\s+/)
@@ -82,4 +109,42 @@ function GetResponse(entered_sentence){
 
     
     return [to_return, parseInt(most_compatibility_level)]
+}
+
+function Display_Responses(){
+
+    let return_html = ``
+
+    let keys = Object.keys(RespondBase)
+
+    return_html += `
+            <tr>
+            <td> <b>NAME</b> </rd>
+            <td> <b>KEY WORDS</b> </rd>
+            </tr>
+        `
+
+    for (let i=0; i<keys.length; i++){
+
+        let key = keys[i]
+        let respond = RespondBase[key]
+        if (respond["DONTSHOW"]){continue}
+        
+        return_html += `
+            <tr>
+            <td>${key}</rd>
+            <td>
+        `
+
+        for (let i_key=0; i_key<respond["key_words"].length; i_key++){
+            return_html += `${respond["key_words"][i_key]}, `
+
+        }
+        
+        
+        return_html += `</td></tr>`
+    }
+
+    return return_html  
+
 }

@@ -21,7 +21,7 @@ let Linux_RespondBase = {
     "linux_compress_video" : {
         "key_words" : ["linux", "video", "compress", "compression"],
         "responds" : [
-            `Easiest way to compress video. <br>
+            `Easiest way to compress video with ffmpeg on linux. <br>
             <code>
             ffmpeg -i input.mp4 -vcodec libx264 -crf 28 output.mp4
             </code>

@@ -92,7 +92,7 @@ let C_RespondBase = {
     "c_format_specifier" : {
         "key_words" : ["c", "format", "specifier", "specifiers"],
         "responds" : [
-            `This is really complicated calculator tbh.
+            `
             <pre><code class="language-c">
             %d - int - printf("%d", 5); → 5
             %f - float - 'printf("%f", 7.17);' → '7.170000'

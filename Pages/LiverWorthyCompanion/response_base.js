@@ -29,6 +29,17 @@ let RespondBase = {
         ],
     },
 
+    "responses" : {
+        "key_words" : ["list", "of", "responses"],
+        "responds" : [
+            () => `
+            <table>
+            ${Display_Responses()}
+            </table>
+            `
+        ],
+    },
+
     "help" : {
         "key_words" : ["help"],
         "responds" : [
@@ -39,7 +50,9 @@ let RespondBase = {
             <b>help-[addon name]</b> -> help for addon. <br>
             <b>addons</b> -> list of addons. <br>
             <b>the rock</b> -> just write it.<br>
-            <b>try some amogus</b> -> not literally. <br>
+            <b>try some amogus</b> -> not literally. <br><br>
+
+            <b>list of responses</b> -> list of all responses and key words<br>
             `
         ],
     },
@@ -138,12 +151,29 @@ let RespondBase = {
     },
 
     "Banned words" : {
-        "key_words" : ["67"],
+        "DONTSHOW" : true,
+
+        "key_words" : ["67", "israel"],
         "responds" : [
             "Banned word"
         ],
 
         "Function" : {"timeout":10, "function": () => ReloadPage()}
+    },
+
+    "fuckyou" : {
+        "key_words" : ["fuck", "you"],
+        "responds" : [  
+            "That's really rude to say that :c"
+        ],
+    },
+
+    "whyareyou" : {
+        "key_words" : ["why", "are", "you"],
+        "responds" : [
+            `I exist because my father made me. \n
+            He is really proud of me :>`
+        ],
     },
 }
 

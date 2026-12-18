@@ -5,17 +5,24 @@ function pick_random(from_array){
     return from_array[Math.floor(Math.random() * from_array.length)];
 }
 
-function SendMsg(){
-    NewMsgBlock("You", EnteredText.value, 100)
+function SendMsg(force_text=""){
+
+    if (force_text == ""){
+        NewMsgBlock("You", EnteredText.value, 100)
+    }
+    else{
+        NewMsgBlock("You", force_text, 100)
+    }
 
     setTimeout(function(){
         let response = GetResponse(EnteredText.value)
-        NewMsgBlock("Program", response[0], response[1])
+        NewMsgBlock("Companion", response[0], response[1])
         EnteredText.value = ""
     }, 200)
 }
 
 function NewMsgBlock(who, text, compatibility){
+    console.log("AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA")
     let new_text = ""
 
     new_text += `
