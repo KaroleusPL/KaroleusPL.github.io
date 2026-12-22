@@ -132,7 +132,7 @@ function Get_Char(index){
 }
 
 function Get_Password_Letter(text_index){
-    const password = password_input.value
+    const password = password_input.value.trim()
 
     let password_index = text_index % password.length
 
@@ -195,8 +195,8 @@ function Encrypt(){
 
     new_text = ""
 
-    const password = password_input.value
-    let text = text_input.value.replace("---LiverWorthyCode Begin---", "").replace("---LiverWorthyCode End---", "")
+    const password = password_input.value.trim()
+    let text = text_input.value.replace("---LiverWorthyCode Begin---", "").replace("---LiverWorthyCode End---", "").trim()
 
     console.log("text length: ", text, text.length)
 
@@ -239,8 +239,8 @@ function Decrypt(){
 
     new_text = ""
 
-    const password = password_input.value
-    let text = text_input.value.replace("---LiverWorthyCode Begin---", "").replace("---LiverWorthyCode End---", "")
+    const password = password_input.value.trim()
+    let text = text_input.value.replace("---LiverWorthyCode Begin---", "").replace("---LiverWorthyCode End---", "").trim()
 
     console.log("text length: ", text, text.length)
 

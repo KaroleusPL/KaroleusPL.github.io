@@ -15,14 +15,13 @@ function SendMsg(force_text=""){
     }
 
     setTimeout(function(){
-        let response = GetResponse(EnteredText.value)
-        NewMsgBlock("Companion", response[0], response[1])
+        let response = GetResponse(EnteredText.value.trim())
+        NewMsgBlock("Companion", response["Text"], response["Compatibility"], response["Addon"], response["Author"])
         EnteredText.value = ""
     }, 200)
 }
 
-function NewMsgBlock(who, text, compatibility){
-    console.log("AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA")
+function NewMsgBlock(who, text, compatibility, addon, author){
     let new_text = ""
 
     new_text += `
@@ -36,6 +35,10 @@ function NewMsgBlock(who, text, compatibility){
         `
     }
     else{
+        new_text += `
+            <div class="MessageFrame MessageFrame_Program">
+            `
+
         if (compatibility >= 90){
             new_text += `
                 <small class="compability_5">
@@ -63,11 +66,7 @@ function NewMsgBlock(who, text, compatibility){
         }
 
         new_text += `
-            <div class="MessageFrame MessageFrame_Program">
-            `
-
-        new_text += `
-            Compatibility: ${compatibility}% </small>
+            Compatibility: ${compatibility}% </small><small><small>| ${addon}, ${author}</small></small>
             `
 
         SetEmotion("a")
@@ -123,12 +122,20 @@ function MakeZeroOnes(){
 
     zero_one_label.innerHTML = ""
 
-    for (let i=0; i<3000; i++){
-        zero_one_label.innerHTML += pick_random(["0", "1"])
+    for (let i=0; i<10; i++){
+        zero_one_label.innerHTML += textToBinary(pick_random(["My real name?", "EXPECT THE UNEXPECTED", "What sounds like the devil is my savior"]))
     }
 }
 
-NewMsgBlock("Program", "Hello! I'm liver-worthy companion! <small><small> It barely contains anything for now </small></small>", 100)
+let code_breaker = "010110010110111101110101"
+function textToBinary(text) {
+    const bytes = new TextEncoder().encode(text);
+    return Array.from(bytes)
+        .map(b => b.toString(2).padStart(8, "0"))
+        .join(code_breaker);
+}
+
+NewMsgBlock("Program", "Hello! I'm liver-worthy companion! <small><small> It barely contains anything for now.. But It's nice to see you! </small></small>", 100, "Main", "KaroleusPL")
 
 EnteredText.addEventListener("keypress", function(event) {
   if (event.key === "Enter") {

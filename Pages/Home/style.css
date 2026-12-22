@@ -9,6 +9,29 @@ body {
     background-size: 100%;
 }
 
+nav {
+    background-color: var(--Color_Dark);
+    color: var(--Color_Brighter);
+    font-size: smaller;
+
+    text-decoration: none;
+
+    width: 100%;
+    height: 20px;
+    line-height: 20px;
+
+    padding: 3px;
+    display: flex;
+}
+nav a{
+    color: var(--Color_Brighter);
+    text-decoration: none;
+}
+nav a:hover{
+    color: var(--Color_Really_Bright);
+}
+
+
 h1 {
     color: var(--Color_Brighter);
 

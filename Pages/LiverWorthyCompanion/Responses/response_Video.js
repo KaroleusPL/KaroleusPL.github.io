@@ -2,6 +2,21 @@
 let Video_RespondBase = {
     // add addon name before every
 
+    "video_help" : {
+        "key_words" : ["help-video", "help", "video",],
+        "responds" : [
+            `
+            <h3> Help - Video </h3>
+
+            <h2> commands </h2>
+
+            stop-video - Stop all videos currently playing in the chat.<br>
+            bad apple -> Do I need to explain? <br>
+            <br> [I'll add more later] <br>
+            `
+        ],
+    },
+
     "video_stop_videos" : {
         "key_words" : ["stop", "videos", "stop-video"],
         "responds" : [

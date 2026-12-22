@@ -70,7 +70,9 @@ Get_Compatibility_OfWords("Sex", "sex")
 
 function GetResponse(entered_sentence){
     let words = entered_sentence.toLowerCase().replace(/[^a-ząćęłńóśźżA-ZĄĆĘŁŃÓŚŹŻ0-9\s-]/g, "").split(/\s+/)
-    let to_return = "Sorry, I didn't find respond for words you gave to me :c"
+    let to_return = "Sorry, I didn't find response for words you gave to me :c"
+    let return_addon = "Main"
+    let return_author = "KaroleusPL"
 
     console.log("words: ", words)
 
@@ -95,9 +97,23 @@ function GetResponse(entered_sentence){
     }
 
     if (most_compatibility_key != -1){
+
+        if (RespondBase[most_compatibility_key]["MustBePerfect"]){
+            if (RespondBase[most_compatibility_key]["key_words"][0] != entered_sentence){
+                return {
+                    "Text" : to_return, 
+                    "Compatibility" : parseInt(most_compatibility_level),
+                    "Addon" : return_addon,
+                    "Author" : return_author,
+                }
+            }
+        }
+
         to_return = `
             ${GetRespond(RespondBase[most_compatibility_key]["responds"])}
         `
+        return_addon = `${RespondBase[most_compatibility_key]["Addon"]}`
+        return_author = `${RespondBase[most_compatibility_key]["Author"]}`
 
         let execute_function = RespondBase[most_compatibility_key]["Function"]
         if (execute_function){
@@ -108,7 +124,12 @@ function GetResponse(entered_sentence){
     }
 
     
-    return [to_return, parseInt(most_compatibility_level)]
+    return {
+        "Text" : to_return, 
+        "Compatibility" : parseInt(most_compatibility_level),
+        "Addon" : return_addon,
+        "Author" : return_author,
+    }
 }
 
 function Display_Responses(){
@@ -119,8 +140,9 @@ function Display_Responses(){
 
     return_html += `
             <tr>
+            <td> <b>ADDON</b> </rd>
             <td> <b>NAME</b> </rd>
-            <td> <b>KEY WORDS</b> </rd>
+            <td> <b>KEY WORDS</b> </td>
             </tr>
         `
 
@@ -130,8 +152,14 @@ function Display_Responses(){
         let respond = RespondBase[key]
         if (respond["DONTSHOW"]){continue}
         
+        let new_style = ``
+
+        if (respond["HiddenShow"] == true ){
+            new_style = "color:var(--bg_2);"
+        }
         return_html += `
-            <tr>
+            <tr style="${new_style}">
+            <td>${respond["Addon"]}</rd>
             <td>${key}</rd>
             <td>
         `

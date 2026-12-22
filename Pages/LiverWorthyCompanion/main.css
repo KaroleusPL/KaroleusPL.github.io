@@ -162,6 +162,14 @@ a {
     display: block;
     margin: auto;
 
+    overflow-y: hidden;
+    height: 400px;
+
     overflow-wrap: break-word;
     word-break: break-all;
+}
+
+td {
+    border-left: 2px var(--border_1) dotted;
+    padding: 4px;
 }

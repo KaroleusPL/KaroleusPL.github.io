@@ -298,6 +298,26 @@ function LoadNew(title){
                     },
                 ])
             break
+        
+        case "Hell Jump":
+            LoadCurrent("Hell Jump", "HellJump",
+                `   
+                    <p> Hell Jump is platformer game made by Purple Controler Studio </p>
+                    <br>
+                    <p><b> My music can be heard in the Hell Jump.</b></p>
+                    <br>
+                    <p>
+                        Red Cube is innocent but Hell took the red cube. Mistakenly dragged down instead of the guilty Orange Cube, Red cube must find an exit.
+                        From the scorching pits of The Hell, through the crushing depths of Deep Hell, to the mysterious Lost Hell.
+                    </p>
+                `,
+                [
+                    {
+                        "link_title" : "Check out",
+                        "link" : "https://purplecontroller.com/helljump/"
+                    },
+                ])
+            break
 
         default:
             LoadCurrent(title, "Soon",
@@ -533,6 +553,7 @@ function LoadContent(name){
             NewProject("Computer Renewal", "ComputerRenewal")
             NewProject_Section("Music")
             NewProject("Curse of Heavens", "CurseOfHeavens")
+            NewProject("Hell Jump", "HellJump")
             NewProject_Section("Codding")
             NewProject("KaroleusPL Page", "KaroleusPL")
             NewProject("Ratiofinder", "Python")
